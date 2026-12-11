@@ -2,6 +2,8 @@
 __pycache__/
 backend/data/*.csv
 !backend/data/PS2_Dataset.csv
+!backend/data/oulad_day30_features_audited.csv
 backend/data/raw/
 backend/models/*.joblib
 backend/models/*.json
+dist/

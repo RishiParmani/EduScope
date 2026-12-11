@@ -4,6 +4,20 @@ One website, two datasets:
 - **Learning analytics (OULAD):** course outcome, **completion** and **dropout-risk** prediction from first-30-day behaviour, model comparison, **SHAP** explanations with suggested interventions, **behavioural segmentation**, rule- or model-based early warning, and a learning-readiness score.
 - **Employability (PS2 dataset):** a transparent **Employability Readiness Index** (5 components, bands, recommendations), a data audit, and a **Readiness Assessment** that combines a student's skills profile with their learning behaviour.
 
+**Measured results on the real data: [RESULTS.md](RESULTS.md)**
+
+| Task (first 30 days only) | Model | Test ROC-AUC | Holdout 2014J |
+|---|---|---|---|
+| Course completion | Hist Gradient Boosting | **0.824** | 0.818 |
+| Dropout risk | Hist Gradient Boosting | **0.821** | 0.819 |
+| 4-class outcome | Random Forest (balanced) | accuracy 0.531, macro F1 0.462 | accuracy 0.534 |
+
+| Overview | Risk prediction with SHAP | Readiness assessment |
+|---|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Risk prediction](docs/screenshots/risk_prediction.png) | ![Readiness assessment](docs/screenshots/readiness_assessment.png) |
+| **Learner segments** | **Employability readiness** | **Model performance** |
+| ![Segments](docs/screenshots/segments.png) | ![Employability](docs/screenshots/employ.png) | ![Model performance](docs/screenshots/model.png) |
+
 See **[ANALYSIS.md](ANALYSIS.md)** for what was already done, what was missing and what was added. It also covers an important finding: the PS2 "Suggested Job Role" label is not predictable (accuracy at chance level).
 
 The single-file frontend (`index.html`) talks to a Flask + scikit-learn backend. Flask also serves the page, so one command runs everything.
@@ -14,9 +28,6 @@ cd eduscope-ai
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r backend\requirements.txt
-copy "C:\path\to\oulad_day30_features_audited.csv" backend\data\
-REM or build it from the raw OULAD tables unzipped into backend\data\raw\ :
-REM python backend\build_oulad_features.py
 python backend\train_model.py
 python backend\app.py
 ```
@@ -24,7 +35,7 @@ Open http://localhost:5000. Run tests: `python -m unittest discover -s tests -v`
 
 You can also open `index.html` directly; it then calls http://localhost:5000 (change under Settings).
 
-`backend/data/PS2_Dataset.csv` (employability) is included in the repo. The Employability pages work even before OULAD data is added: run `train_model.py` once to compute the audit and sensitivity check.
+Both datasets are included in `backend/data/` (sources and licence in [DATA_SOURCES.md](backend/data/DATA_SOURCES.md)). Training takes about 2 minutes and writes the models to `backend/models/` (about 190 MB, not committed). The Employability pages work even before OULAD data is added: run `train_model.py` once to compute the audit and sensitivity check.
 
 ## Building OULAD features from raw data
 Download the OULAD (CC-BY 4.0) from https://analyse.kmi.open.ac.uk/open_dataset and unzip the CSVs into `backend/data/raw/`, then run `python backend/build_oulad_features.py`. It uses only events before day 30 (pre-start activity counts), excludes banked assessments, writes 0 for no activity and leaves the score empty when unknown.

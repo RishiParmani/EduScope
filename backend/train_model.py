@@ -51,7 +51,8 @@ def train(df, out_dir):
         pipe, e = evaluate(df, use, "stratified")
         e["key"] = key
         joblib.dump({"pipeline": pipe, "features": feature_list(use), "labels": LABELS, "uses_score": use,
-                     "version": f"random-forest-day30-{key}-v1", "sklearn_version": sklearn.__version__}, out_dir / f"rf_day30_{key}.joblib")
+                     "version": f"random-forest-day30-{key}-v2", "sklearn_version": sklearn.__version__}, out_dir / f"rf_day30_{key}.joblib",
+                    compress=3)  # full-depth forests are ~350 MB raw; compressed ~90 MB
         evals.append(e)
         _, h = evaluate(df, use, "holdout")
         if h:
@@ -112,7 +113,30 @@ def train_binary(df, task, out_dir, cv_folds=5):
             "train_size": len(tr), "test_size": len(te), "comparison": comparison, "holdout": holdout, "global_shap_importance": importance}
 
 
-SEGMENT_NAMES = ["Inactive", "Low engagement", "Steady", "Highly engaged"]
+def name_segments(cent):
+    """Name clusters from what their centroids show (raw units), not just their rank, so names stay truthful on any data.
+    cent: {cluster: {feature: mean}}"""
+    names, left = {}, set(cent)
+    act = lambda c: cent[c]["active_days_by_day30"]
+    for c in sorted(left, key=act):
+        if act(c) < 2 and "Inactive" not in names.values():
+            names[c] = "Inactive"
+    left -= set(names)
+    if left:
+        top = max(left, key=act)
+        if act(top) >= 1.5 * np.median([act(c) for c in cent]):
+            names[top] = "Highly engaged"
+            left.discard(top)
+    for c in sorted(left, key=lambda c: cent[c]["assessments_submitted_by_day30"]):
+        if cent[c]["assessments_submitted_by_day30"] < 0.5 and "Active, no early submission" not in names.values():
+            names[c] = "Active, no early submission"
+    left -= set(names)
+    rest = sorted(left, key=act)
+    labels = {1: ["Steady"], 2: ["Low engagement", "Steady"], 3: ["Low engagement", "Steady", "Engaged"]}.get(
+        len(rest), [f"Segment {i + 1}" for i in range(len(rest))])
+    names.update(zip(rest, labels))
+    return names
+
 
 
 def train_segments(df, out_dir, k=4):
@@ -127,9 +151,10 @@ def train_segments(df, out_dir, k=4):
         sil[kk] = float(silhouette_score(Z[sample], lab[sample]))
     km = KMeans(k, n_init=10, random_state=SEED).fit(Z)
     order = np.argsort(km.cluster_centers_.sum(axis=1))  # lowest overall engagement first
-    names = {int(c): SEGMENT_NAMES[i] if k == 4 else f"Segment {i + 1}" for i, c in enumerate(order)}
-    joblib.dump({"scaler": sc, "kmeans": km, "names": names, "features": SEGMENT_FEATS}, Path(out_dir) / "segments.joblib")
     lab = km.labels_
+    cent = {int(c): {f: float(df.loc[lab == c, f].mean()) for f in SEGMENT_FEATS} for c in range(k)}
+    names = name_segments(cent)
+    joblib.dump({"scaler": sc, "kmeans": km, "names": names, "features": SEGMENT_FEATS}, Path(out_dir) / "segments.joblib")
     segs = []
     for c in order:
         g = df[lab == c]

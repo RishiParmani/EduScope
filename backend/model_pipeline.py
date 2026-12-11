@@ -16,6 +16,7 @@ NUM = ["num_of_prev_attempts", "studied_credits", "days_before_start_registered"
        "active_days_by_day30", "assessments_submitted_by_day30"]
 CAT = ["code_module", "gender", "region", "highest_education", "imd_band", "age_band", "disability"]
 SCORE = "average_score_by_day30"  # availability by day 30 is unverified -> optional, off in the primary model
+SUB = "assessments_submitted_by_day30"
 TEXT = CAT + ["code_presentation", "final_result"]
 NUMERIC_COLS = NUM + [SCORE, "id_student"]
 # Not model inputs: final_result (target), id_student (identifier), code_presentation (cohort label; keeps holdout fair).
@@ -34,6 +35,10 @@ def validate_df(df):
     df = df.copy()
     for c in NUMERIC_COLS:
         df[c] = pd.to_numeric(df[c], errors="coerce")  # unparseable -> NaN (never 0)
+    # The audited file leaves the submission count empty when a student submitted nothing by day 30 (half of them later
+    # withdraw), so empty means 0. Median imputation would wrongly turn "no submission" into "1 submitted".
+    # The score stays NaN: no submission means no score, which is unknown, not zero.
+    df[SUB] = df[SUB].fillna(0)
     for c in TEXT:
         df[c] = df[c].where(df[c].isna(), df[c].astype(str).str.strip()).replace("", np.nan)
     bad = int((~df["final_result"].isin(LABELS)).sum())
@@ -57,7 +62,7 @@ def validate_record(rec, feats):
             out[f] = np.nan if v is None or v == "" else str(v)
             continue
         if v is None or v == "":
-            out[f] = np.nan  # missing stays missing; imputed inside the fitted pipeline
+            out[f] = 0.0 if f == SUB else np.nan  # no submission recorded = 0; other gaps are imputed in the pipeline
             continue
         try:
             x = float(v)

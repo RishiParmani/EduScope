@@ -37,15 +37,18 @@ def create_app(data_path=None, models_dir=None, ps2_path=None):
                 S["err"] = str(e)
                 log.error("Dataset invalid: %s", e)
 
+    def load_model(key):
+        p = models_dir / f"rf_day30_{key}.joblib"
+        if key not in S["models"] and p.exists():
+            try:
+                S["models"][key] = joblib.load(p)
+                log.info("Loaded model %s", p.name)
+            except Exception as e:
+                log.error("Could not load %s: %s", p, e)
+        return S["models"].get(key)
+
     def load_models():
-        for key in ("primary", "with_score"):
-            p = models_dir / f"rf_day30_{key}.joblib"
-            if p.exists():
-                try:
-                    S["models"][key] = joblib.load(p)
-                    log.info("Loaded model %s", p.name)
-                except Exception as e:
-                    log.error("Could not load %s: %s", p, e)
+        load_model("primary")  # the experimental score model is large and loads on first use
 
     def load_extra():
         for t in TASKS:
@@ -118,7 +121,8 @@ def create_app(data_path=None, models_dir=None, ps2_path=None):
     @app.get("/api/health")
     def health():
         return jsonify({"status": "ok", "dataset_loaded": S["df"] is not None, "dataset_file": (S["info"] or {}).get("name"),
-                        "dataset_error": S["err"], "models": [{"key": k, "version": m["version"]} for k, m in S["models"].items()],
+                        "dataset_error": S["err"], "models": [{"key": k, "version": S["models"][k]["version"] if k in S["models"] else "available (loads on first use)"}
+                                   for k in ("primary", "with_score") if (models_dir / f"rf_day30_{k}.joblib").exists()],
                         "risk_models": [{"task": t, "version": a["version"], "model": a["model_kind"]} for t, a in S["risk"].items()],
                         "segmentation_loaded": S["seg"] is not None, "employability_loaded": S["ps2"] is not None,
                         "employability_rows": (S["ps2_info"] or {}).get("rows"), "employability_error": S["ps2_err"]})
@@ -182,7 +186,7 @@ def create_app(data_path=None, models_dir=None, ps2_path=None):
         return jsonify({"info": S["info"], "records": js(df)})
 
     def run_predictions(recs, use_score):
-        m = S["models"].get("with_score" if use_score else "primary")
+        m = load_model("with_score" if use_score else "primary")
         if m is None:
             return None, [], "Model not loaded. Run: python backend/train_model.py"
         ok, errs = [], []

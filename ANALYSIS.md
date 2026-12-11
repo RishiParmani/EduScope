@@ -89,9 +89,16 @@ The Early Warning page can switch between the original rule (active days < thres
 - 21 tests (10 original, 11 new): ERI arithmetic, vectorised vs per-record agreement, input validation, the job-role audit, the risk API with SHAP, segments, assessment combining, and the feature builder.
 - GitHub Actions workflow runs the tests on every push.
 
+### 4.9 Real-data run and accuracy improvements
+Trained and evaluated on the real `oulad_day30_features_audited.csv` (32,593 records). Full numbers are in [RESULTS.md](RESULTS.md).
+- **Data fix:** empty `assessments_submitted_by_day30` means *no submission* (50% of those students withdraw), not "unknown". Median imputation had turned it into "1 submitted". Reading it as 0 improved every model: 4-class accuracy 0.517 → 0.531, completion ROC-AUC 0.814 → 0.824, dropout 0.810 → 0.821, confirmed on the 2014J holdout.
+- **Model selection:** Hist Gradient Boosting won both binary tasks on CV. Engineered features and depth-limited forests were tested and rejected because they gave no gain.
+- **Segment names now follow the measured centroids:** the real data shows a distinct "Active, no early submission" group (same activity as "Steady", 9 points more withdrawals).
+- **Practicality:** the 4-class forests are saved compressed (350 MB → 91 MB each), and the experimental score model loads only when first used.
+
 ## 5. What is still necessary (recommended next steps)
 
-1. **Run on the real OULAD data.** Put `oulad_day30_features_audited.csv` (or the raw tables plus `build_oulad_features.py`) in `backend/data/` and run `train_model.py`. All results in the app are then measured on real data. Report the holdout numbers, not only the random split.
+1. ~~Run on the real OULAD data~~: done (§4.9, RESULTS.md).
 2. **Validate the ERI against outcomes.** Collect placement or internship results for a cohort, ideally Cloud Counselage learners with both learning and skills data, then (a) check the ERI's correlation and AUC against placement, and (b) learn the weights from data. Until then the ERI is a structured screening aid.
 3. **Use a richer employability dataset.** PS2 appears synthetic (see §3). Real records of certifications, internships, projects and employer feedback (the gaps listed on the deck's "What OULAD does not provide" slide) would make the indicator meaningful.
 4. **Dynamic behaviour (research gap 3):** add weekly click trends and multiple cut-offs (day 14/30/60) to measure the early-warning vs accuracy trade-off.

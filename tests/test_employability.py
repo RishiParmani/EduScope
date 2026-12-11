@@ -87,7 +87,9 @@ class API(unittest.TestCase):
             self.assertTrue(0 <= j[t]["probability"] <= 1)
             self.assertTrue(j[t]["explanation"]["top_factors"])
         self.assertIn(j["risk_level"], ["Low", "Medium", "High"])
-        self.assertIn(j["segment"], ["Inactive", "Low engagement", "Steady", "Highly engaged"])
+        names = {x["name"] for x in self.c.get("/api/segments").get_json()["segments"]}
+        self.assertIn(j["segment"], names)
+        self.assertEqual(len(names), 4)
         self.assertEqual(self.c.post("/api/predict/risk", json={"gender": "M"}).status_code, 422)
 
     def test_segments_and_model_warning(self):
@@ -121,6 +123,15 @@ class API(unittest.TestCase):
         self.assertEqual(m.status_code, 200)
         self.assertEqual(self.c.post("/api/employability/assess", json={"skills": {**SK, "coding_skills": 99}}).status_code, 422)
         self.assertEqual(self.c.post("/api/employability/assess", json={"skills": SK, "oulad_key": "X|Y|1"}).status_code, 404)
+
+
+class SegmentNames(unittest.TestCase):
+    def test_names_follow_behaviour(self):
+        c = {0: {"active_days_by_day30": 0.4, "clicks_by_day30": 2, "assessments_submitted_by_day30": 0},
+             1: {"active_days_by_day30": 8.3, "clicks_by_day30": 184, "assessments_submitted_by_day30": 0},
+             2: {"active_days_by_day30": 8.4, "clicks_by_day30": 166, "assessments_submitted_by_day30": 1},
+             3: {"active_days_by_day30": 21.4, "clicks_by_day30": 640, "assessments_submitted_by_day30": 1}}
+        self.assertEqual(train_model.name_segments(c), {0: "Inactive", 1: "Active, no early submission", 2: "Steady", 3: "Highly engaged"})
 
 
 class Builder(unittest.TestCase):

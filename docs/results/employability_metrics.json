@@ -1,0 +1,258 @@
+{
+  "generated_utc": "2026-12-11T12:02:49.113473+00:00",
+  "info": {
+    "rows": 6901,
+    "cols": 20,
+    "invalid_values": 0,
+    "duplicates": 0
+  },
+  "methodology": {
+    "components": {
+      "technical": {
+        "label": "Technical skills",
+        "weight": 0.3,
+        "indicators": [
+          "coding_skills",
+          "logical_quotient"
+        ],
+        "why": "Coding and logical reasoning ratings."
+      },
+      "practical": {
+        "label": "Practical exposure",
+        "weight": 0.2,
+        "indicators": [
+          "hackathons",
+          "extra_courses"
+        ],
+        "why": "Hackathons attended and extra courses completed."
+      },
+      "communication": {
+        "label": "Communication and teamwork",
+        "weight": 0.2,
+        "indicators": [
+          "public_speaking",
+          "reading_writing",
+          "teamwork"
+        ],
+        "why": "Public speaking, reading/writing and team experience."
+      },
+      "learning": {
+        "label": "Learning agility",
+        "weight": 0.15,
+        "indicators": [
+          "self_learning",
+          "memory",
+          "seniors_input"
+        ],
+        "why": "Self-learning, memory capability and seeking guidance."
+      },
+      "alignment": {
+        "label": "Career focus alignment",
+        "weight": 0.15,
+        "indicators": [
+          "alignment"
+        ],
+        "why": "Whether the certification and workshop match the stated career area."
+      }
+    },
+    "excluded": [
+      "introvert",
+      "books",
+      "work_style",
+      "mgmt_or_tech",
+      "company_type",
+      "interested_subject",
+      "job_role"
+    ],
+    "excluded_reason": "Personality or preference fields are not readiness and would add bias.",
+    "bands": [
+      {
+        "min": 70,
+        "label": "Ready"
+      },
+      {
+        "min": 50,
+        "label": "Developing"
+      },
+      {
+        "min": 0,
+        "label": "Needs support"
+      }
+    ],
+    "career_skill_map": {
+      "developer": {
+        "cert": [
+          "app development",
+          "full stack",
+          "python",
+          "r programming",
+          "shell programming"
+        ],
+        "ws": [
+          "game development",
+          "system designing",
+          "testing",
+          "web technologies"
+        ]
+      },
+      "system developer": {
+        "cert": [
+          "app development",
+          "distro making",
+          "full stack",
+          "python",
+          "shell programming"
+        ],
+        "ws": [
+          "cloud computing",
+          "database security",
+          "system designing"
+        ]
+      },
+      "security": {
+        "cert": [
+          "distro making",
+          "information security",
+          "shell programming"
+        ],
+        "ws": [
+          "database security",
+          "hacking"
+        ]
+      },
+      "testing": {
+        "cert": [
+          "app development",
+          "full stack",
+          "python",
+          "shell programming"
+        ],
+        "ws": [
+          "testing",
+          "web technologies"
+        ]
+      },
+      "cloud computing": {
+        "cert": [
+          "distro making",
+          "hadoop",
+          "python",
+          "shell programming"
+        ],
+        "ws": [
+          "cloud computing",
+          "database security",
+          "system designing"
+        ]
+      },
+      "Business process analyst": {
+        "cert": [
+          "hadoop",
+          "machine learning",
+          "python",
+          "r programming"
+        ],
+        "ws": [
+          "data science",
+          "system designing"
+        ]
+      }
+    },
+    "learning_weights": {
+      "achievement": 0.35,
+      "consistency": 0.25,
+      "activity": 0.2,
+      "diligence": 0.2
+    },
+    "default_learning_share": 0.4,
+    "caveat": "Weights are expert-set and documented, not learned: neither dataset has employment outcomes. Validate against placement data before using the score for decisions."
+  },
+  "sensitivity": {
+    "perturbations": 200,
+    "weight_spread": 0.5,
+    "mean_spearman": 0.9634716545504938,
+    "min_spearman": 0.8891591044502306,
+    "mean_band_agreement": 0.9020627445297782
+  },
+  "component_correlation": {
+    "technical": {
+      "technical": 1.0,
+      "practical": 0.015,
+      "communication": 0.001,
+      "learning": -0.01,
+      "alignment": -0.001
+    },
+    "practical": {
+      "technical": 0.015,
+      "practical": 1.0,
+      "communication": -0.008,
+      "learning": 0.007,
+      "alignment": -0.011
+    },
+    "communication": {
+      "technical": 0.001,
+      "practical": -0.008,
+      "communication": 1.0,
+      "learning": -0.022,
+      "alignment": -0.012
+    },
+    "learning": {
+      "technical": -0.01,
+      "practical": 0.007,
+      "communication": -0.022,
+      "learning": 1.0,
+      "alignment": -0.001
+    },
+    "alignment": {
+      "technical": -0.001,
+      "practical": -0.011,
+      "communication": -0.012,
+      "learning": -0.001,
+      "alignment": 1.0
+    }
+  },
+  "cronbach_alpha_components": -0.021400491080658945,
+  "job_role_audit": {
+    "classes": 12,
+    "cv_folds": 5,
+    "models": {
+      "Logistic Regression": {
+        "mean_accuracy": 0.08259788642970331,
+        "std": 0.010726817689449825
+      },
+      "Random Forest": {
+        "mean_accuracy": 0.0852067919696922,
+        "std": 0.007315843658280673
+      }
+    },
+    "majority_baseline": 0.09129111722938704,
+    "chance": 0.08333333333333333,
+    "chi2_p_values": {
+      "logical_quotient": 0.5162323391379717,
+      "hackathons": 0.7139395914756145,
+      "coding_skills": 0.5325220190912937,
+      "public_speaking": 0.3778511086515565,
+      "self_learning": 0.938496715802476,
+      "extra_courses": 0.34507226630955473,
+      "certification": 0.010460597685503933,
+      "workshop": 0.894228511261469,
+      "reading_writing": 0.7157417225898726,
+      "memory": 0.9416086576184758,
+      "interested_subject": 0.8151974444135274,
+      "career_area": 0.7561041899375657,
+      "company_type": 0.4963578311563961,
+      "seniors_input": 0.348571705038895,
+      "books": 0.6205311100340822,
+      "mgmt_or_tech": 0.4481987080842834,
+      "work_style": 0.5486822546140511,
+      "teamwork": 0.2443841911219015,
+      "introvert": 0.5475217613168255
+    },
+    "features_with_p_below_0_05": [
+      "certification"
+    ],
+    "max_abs_correlation_between_numeric_skills": 0.025570877882700706,
+    "predictable": false,
+    "conclusion": "Job role is NOT predictable: cross-validated accuracy is at chance level, so no job-role classifier is offered. The label appears unrelated to the features (possibly synthetic)."
+  }
+}

@@ -1,0 +1,848 @@
+{
+  "generated_utc": "2026-12-11T12:03:57.091895+00:00",
+  "dataset_rows": 32593,
+  "overall_class_distribution": {
+    "Distinction": 3024,
+    "Fail": 7052,
+    "Pass": 12361,
+    "Withdrawn": 10156
+  },
+  "evaluations": [
+    {
+      "name": "Random Forest (without day-30 score)",
+      "model_type": "RandomForestClassifier (fixed defaults, no search)",
+      "split": "stratified random 80/20 (random_state=42)",
+      "holdout_presentation": null,
+      "features": [
+        "code_module",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "disability",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "days_before_start_registered",
+        "clicks_by_day30",
+        "active_days_by_day30",
+        "assessments_submitted_by_day30"
+      ],
+      "labels": [
+        "Distinction",
+        "Fail",
+        "Pass",
+        "Withdrawn"
+      ],
+      "train_size": 26074,
+      "test_size": 6519,
+      "accuracy": 0.5313698420003068,
+      "macro_f1": 0.46212794572438665,
+      "weighted_f1": 0.5245474411034359,
+      "per_class": {
+        "Distinction": {
+          "precision": 0.3059548254620123,
+          "recall": 0.2462809917355372,
+          "f1": 0.27289377289377287,
+          "support": 605
+        },
+        "Fail": {
+          "precision": 0.3742640874684609,
+          "recall": 0.31537916371367825,
+          "f1": 0.3423076923076923,
+          "support": 1411
+        },
+        "Pass": {
+          "precision": 0.5389733840304183,
+          "recall": 0.6881067961165048,
+          "f1": 0.6044776119402985,
+          "support": 2472
+        },
+        "Withdrawn": {
+          "precision": 0.6929460580912863,
+          "recall": 0.5755785327424914,
+          "f1": 0.6288327057557827,
+          "support": 2031
+        }
+      },
+      "confusion_matrix": [
+        [
+          149,
+          47,
+          388,
+          21
+        ],
+        [
+          44,
+          445,
+          580,
+          342
+        ],
+        [
+          243,
+          373,
+          1701,
+          155
+        ],
+        [
+          51,
+          324,
+          487,
+          1169
+        ]
+      ],
+      "test_class_distribution": {
+        "Distinction": 605,
+        "Fail": 1411,
+        "Pass": 2472,
+        "Withdrawn": 2031
+      },
+      "key": "primary"
+    },
+    {
+      "name": "Random Forest (without day-30 score)",
+      "model_type": "RandomForestClassifier (fixed defaults, no search)",
+      "split": "course-presentation holdout: train on other presentations, test on 2014J",
+      "holdout_presentation": "2014J",
+      "features": [
+        "code_module",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "disability",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "days_before_start_registered",
+        "clicks_by_day30",
+        "active_days_by_day30",
+        "assessments_submitted_by_day30"
+      ],
+      "labels": [
+        "Distinction",
+        "Fail",
+        "Pass",
+        "Withdrawn"
+      ],
+      "train_size": 21333,
+      "test_size": 11260,
+      "accuracy": 0.5341030195381883,
+      "macro_f1": 0.45839352559685753,
+      "weighted_f1": 0.5329474957720852,
+      "per_class": {
+        "Distinction": {
+          "precision": 0.33063427800269907,
+          "recall": 0.2104810996563574,
+          "f1": 0.2572178477690289,
+          "support": 1164
+        },
+        "Fail": {
+          "precision": 0.3091314031180401,
+          "recall": 0.35103692463328273,
+          "f1": 0.3287541449549976,
+          "support": 1977
+        },
+        "Pass": {
+          "precision": 0.5408124525436598,
+          "recall": 0.6636384812485442,
+          "f1": 0.5959627654011087,
+          "support": 4293
+        },
+        "Withdrawn": {
+          "precision": 0.7405189620758483,
+          "recall": 0.5818086774699425,
+          "f1": 0.6516393442622951,
+          "support": 3826
+        }
+      },
+      "confusion_matrix": [
+        [
+          245,
+          113,
+          765,
+          41
+        ],
+        [
+          62,
+          694,
+          787,
+          434
+        ],
+        [
+          351,
+          788,
+          2849,
+          305
+        ],
+        [
+          83,
+          650,
+          867,
+          2226
+        ]
+      ],
+      "test_class_distribution": {
+        "Distinction": 1164,
+        "Fail": 1977,
+        "Pass": 4293,
+        "Withdrawn": 3826
+      },
+      "key": "primary"
+    },
+    {
+      "name": "Random Forest (with day-30 score)",
+      "model_type": "RandomForestClassifier (fixed defaults, no search)",
+      "split": "stratified random 80/20 (random_state=42)",
+      "holdout_presentation": null,
+      "features": [
+        "code_module",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "disability",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "days_before_start_registered",
+        "clicks_by_day30",
+        "active_days_by_day30",
+        "assessments_submitted_by_day30",
+        "average_score_by_day30"
+      ],
+      "labels": [
+        "Distinction",
+        "Fail",
+        "Pass",
+        "Withdrawn"
+      ],
+      "train_size": 26074,
+      "test_size": 6519,
+      "accuracy": 0.55315232397607,
+      "macro_f1": 0.4902108056470444,
+      "weighted_f1": 0.545194616909813,
+      "per_class": {
+        "Distinction": {
+          "precision": 0.38524590163934425,
+          "recall": 0.31074380165289256,
+          "f1": 0.34400731930466605,
+          "support": 605
+        },
+        "Fail": {
+          "precision": 0.3868421052631579,
+          "recall": 0.31254429482636426,
+          "f1": 0.3457467659741278,
+          "support": 1411
+        },
+        "Pass": {
+          "precision": 0.5561815336463224,
+          "recall": 0.7188511326860841,
+          "f1": 0.6271395800247044,
+          "support": 2472
+        },
+        "Withdrawn": {
+          "precision": 0.7075471698113207,
+          "recall": 0.5908419497784343,
+          "f1": 0.6439495572846794,
+          "support": 2031
+        }
+      },
+      "confusion_matrix": [
+        [
+          188,
+          32,
+          372,
+          13
+        ],
+        [
+          34,
+          441,
+          580,
+          356
+        ],
+        [
+          235,
+          333,
+          1777,
+          127
+        ],
+        [
+          31,
+          334,
+          466,
+          1200
+        ]
+      ],
+      "test_class_distribution": {
+        "Distinction": 605,
+        "Fail": 1411,
+        "Pass": 2472,
+        "Withdrawn": 2031
+      },
+      "key": "with_score"
+    },
+    {
+      "name": "Random Forest (with day-30 score)",
+      "model_type": "RandomForestClassifier (fixed defaults, no search)",
+      "split": "course-presentation holdout: train on other presentations, test on 2014J",
+      "holdout_presentation": "2014J",
+      "features": [
+        "code_module",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "disability",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "days_before_start_registered",
+        "clicks_by_day30",
+        "active_days_by_day30",
+        "assessments_submitted_by_day30",
+        "average_score_by_day30"
+      ],
+      "labels": [
+        "Distinction",
+        "Fail",
+        "Pass",
+        "Withdrawn"
+      ],
+      "train_size": 21333,
+      "test_size": 11260,
+      "accuracy": 0.5313499111900533,
+      "macro_f1": 0.47483838521426674,
+      "weighted_f1": 0.5377181280833272,
+      "per_class": {
+        "Distinction": {
+          "precision": 0.3392554991539763,
+          "recall": 0.3445017182130584,
+          "f1": 0.34185848252344414,
+          "support": 1164
+        },
+        "Fail": {
+          "precision": 0.29335711101203743,
+          "recall": 0.33282751643904906,
+          "f1": 0.3118483412322275,
+          "support": 1977
+        },
+        "Pass": {
+          "precision": 0.5490791337785873,
+          "recall": 0.6319590030281854,
+          "f1": 0.5876110028156811,
+          "support": 4293
+        },
+        "Withdrawn": {
+          "precision": 0.7639944713199723,
+          "recall": 0.5778881338212232,
+          "f1": 0.6580357142857143,
+          "support": 3826
+        }
+      },
+      "confusion_matrix": [
+        [
+          401,
+          103,
+          645,
+          15
+        ],
+        [
+          97,
+          658,
+          787,
+          435
+        ],
+        [
+          531,
+          816,
+          2713,
+          233
+        ],
+        [
+          153,
+          666,
+          796,
+          2211
+        ]
+      ],
+      "test_class_distribution": {
+        "Distinction": 1164,
+        "Fail": 1977,
+        "Pass": 4293,
+        "Withdrawn": 3826
+      },
+      "key": "with_score"
+    }
+  ],
+  "binary_tasks": {
+    "completion": {
+      "label": "Course completion (Pass or Distinction)",
+      "positive_classes": [
+        "Pass",
+        "Distinction"
+      ],
+      "features": [
+        "code_module",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "disability",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "days_before_start_registered",
+        "clicks_by_day30",
+        "active_days_by_day30",
+        "assessments_submitted_by_day30"
+      ],
+      "selected_model": "hist_gradient_boosting",
+      "selection": "highest mean 5-fold CV ROC-AUC on the training split (test split untouched)",
+      "train_size": 26074,
+      "test_size": 6519,
+      "comparison": {
+        "logistic_regression": {
+          "cv_roc_auc_mean": 0.8029674487746904,
+          "cv_roc_auc_std": 0.0028176314974186537,
+          "test": {
+            "roc_auc": 0.8183972405338328,
+            "pr_auc": 0.7604642115386098,
+            "f1": 0.7399816457632303,
+            "precision": 0.6989309448136377,
+            "recall": 0.7861553461163471,
+            "accuracy": 0.739223807332413,
+            "brier": 0.1722460634053363,
+            "threshold": 0.5,
+            "confusion_matrix": [
+              [
+                2400,
+                1042
+              ],
+              [
+                658,
+                2419
+              ]
+            ],
+            "positive_rate": 0.47200490872833256
+          }
+        },
+        "random_forest": {
+          "cv_roc_auc_mean": 0.810662520609379,
+          "cv_roc_auc_std": 0.0034067881078906404,
+          "test": {
+            "roc_auc": 0.8194208421953891,
+            "pr_auc": 0.7642029213934556,
+            "f1": 0.7448461308634599,
+            "precision": 0.6892452308542991,
+            "recall": 0.810204744881378,
+            "accuracy": 0.7379966252492713,
+            "brier": 0.17115997764355675,
+            "threshold": 0.5,
+            "confusion_matrix": [
+              [
+                2318,
+                1124
+              ],
+              [
+                584,
+                2493
+              ]
+            ],
+            "positive_rate": 0.47200490872833256
+          }
+        },
+        "hist_gradient_boosting": {
+          "cv_roc_auc_mean": 0.8137411543865449,
+          "cv_roc_auc_std": 0.0035986295148267514,
+          "test": {
+            "roc_auc": 0.823582853194504,
+            "pr_auc": 0.7753552455067374,
+            "f1": 0.7475371268931039,
+            "precision": 0.6825993555316864,
+            "recall": 0.8261293467663309,
+            "accuracy": 0.7366160454057371,
+            "brier": 0.16933284608707266,
+            "threshold": 0.5,
+            "confusion_matrix": [
+              [
+                2260,
+                1182
+              ],
+              [
+                535,
+                2542
+              ]
+            ],
+            "positive_rate": 0.47200490872833256
+          }
+        }
+      },
+      "holdout": {
+        "presentation": "2014J",
+        "train_size": 21333,
+        "test_size": 11260,
+        "roc_auc": 0.8180912061339873,
+        "pr_auc": 0.7732042966489323,
+        "f1": 0.7473187473187474,
+        "precision": 0.7026460148434979,
+        "recall": 0.7980575407733187,
+        "accuracy": 0.7384547069271759,
+        "brier": 0.17087813825255932,
+        "threshold": 0.5,
+        "confusion_matrix": [
+          [
+            3960,
+            1843
+          ],
+          [
+            1102,
+            4355
+          ]
+        ],
+        "positive_rate": 0.48463587921847245
+      },
+      "global_shap_importance": [
+        {
+          "feature": "active_days_by_day30",
+          "label": "Active days by day 30",
+          "mean_abs_shap": 0.7281183966396325
+        },
+        {
+          "feature": "code_module",
+          "label": "Module",
+          "mean_abs_shap": 0.44668746937175996
+        },
+        {
+          "feature": "assessments_submitted_by_day30",
+          "label": "Assessments submitted by day 30",
+          "mean_abs_shap": 0.43981154365817443
+        },
+        {
+          "feature": "clicks_by_day30",
+          "label": "VLE clicks by day 30",
+          "mean_abs_shap": 0.3788325192174401
+        },
+        {
+          "feature": "highest_education",
+          "label": "Highest education",
+          "mean_abs_shap": 0.2638214431279035
+        },
+        {
+          "feature": "studied_credits",
+          "label": "Studied credits",
+          "mean_abs_shap": 0.09917176571245316
+        },
+        {
+          "feature": "imd_band",
+          "label": "Deprivation band (IMD)",
+          "mean_abs_shap": 0.09676263657470599
+        },
+        {
+          "feature": "days_before_start_registered",
+          "label": "Days registered before start",
+          "mean_abs_shap": 0.05847832040884999
+        },
+        {
+          "feature": "num_of_prev_attempts",
+          "label": "Previous attempts",
+          "mean_abs_shap": 0.056095496729192035
+        },
+        {
+          "feature": "region",
+          "label": "Region",
+          "mean_abs_shap": 0.048234312026223664
+        },
+        {
+          "feature": "disability",
+          "label": "Disability",
+          "mean_abs_shap": 0.038189264658600085
+        },
+        {
+          "feature": "gender",
+          "label": "Gender",
+          "mean_abs_shap": 0.02049678078823257
+        },
+        {
+          "feature": "age_band",
+          "label": "Age band",
+          "mean_abs_shap": 0.0047199941307709955
+        }
+      ]
+    },
+    "dropout": {
+      "label": "Dropout risk (Withdrawn)",
+      "positive_classes": [
+        "Withdrawn"
+      ],
+      "features": [
+        "code_module",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "disability",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "days_before_start_registered",
+        "clicks_by_day30",
+        "active_days_by_day30",
+        "assessments_submitted_by_day30"
+      ],
+      "selected_model": "hist_gradient_boosting",
+      "selection": "highest mean 5-fold CV ROC-AUC on the training split (test split untouched)",
+      "train_size": 26074,
+      "test_size": 6519,
+      "comparison": {
+        "logistic_regression": {
+          "cv_roc_auc_mean": 0.8013894509298375,
+          "cv_roc_auc_std": 0.008274371247127288,
+          "test": {
+            "roc_auc": 0.8048772326620097,
+            "pr_auc": 0.7058237025844399,
+            "f1": 0.6509859824186267,
+            "precision": 0.6290174471992653,
+            "recall": 0.6745445593303792,
+            "accuracy": 0.7746586899831263,
+            "brier": 0.17072429499271113,
+            "threshold": 0.5,
+            "confusion_matrix": [
+              [
+                3680,
+                808
+              ],
+              [
+                661,
+                1370
+              ]
+            ],
+            "positive_rate": 0.31155085135757016
+          }
+        },
+        "random_forest": {
+          "cv_roc_auc_mean": 0.8112337021359517,
+          "cv_roc_auc_std": 0.0048513243437499675,
+          "test": {
+            "roc_auc": 0.8204414682931496,
+            "pr_auc": 0.7358860908033831,
+            "f1": 0.6448648648648648,
+            "precision": 0.7147992810065907,
+            "recall": 0.5873953717380601,
+            "accuracy": 0.7984353428439944,
+            "brier": 0.14967841848275537,
+            "threshold": 0.5,
+            "confusion_matrix": [
+              [
+                4012,
+                476
+              ],
+              [
+                838,
+                1193
+              ]
+            ],
+            "positive_rate": 0.31155085135757016
+          }
+        },
+        "hist_gradient_boosting": {
+          "cv_roc_auc_mean": 0.8134022182844122,
+          "cv_roc_auc_std": 0.006287401810120664,
+          "test": {
+            "roc_auc": 0.820727640906414,
+            "pr_auc": 0.738878953179776,
+            "f1": 0.6530715005035247,
+            "precision": 0.6682122617207625,
+            "recall": 0.638601674052191,
+            "accuracy": 0.7886178861788617,
+            "brier": 0.1592740226728616,
+            "threshold": 0.5,
+            "confusion_matrix": [
+              [
+                3844,
+                644
+              ],
+              [
+                734,
+                1297
+              ]
+            ],
+            "positive_rate": 0.31155085135757016
+          }
+        }
+      },
+      "holdout": {
+        "presentation": "2014J",
+        "train_size": 21333,
+        "test_size": 11260,
+        "roc_auc": 0.8190804642801239,
+        "pr_auc": 0.7706885611240571,
+        "f1": 0.6659702272133716,
+        "precision": 0.6654488517745303,
+        "recall": 0.6664924202822792,
+        "accuracy": 0.7728241563055063,
+        "brier": 0.16247040986623645,
+        "threshold": 0.5,
+        "confusion_matrix": [
+          [
+            6152,
+            1282
+          ],
+          [
+            1276,
+            2550
+          ]
+        ],
+        "positive_rate": 0.33978685612788634
+      },
+      "global_shap_importance": [
+        {
+          "feature": "clicks_by_day30",
+          "label": "VLE clicks by day 30",
+          "mean_abs_shap": 0.47999326165499234
+        },
+        {
+          "feature": "code_module",
+          "label": "Module",
+          "mean_abs_shap": 0.4277992166120416
+        },
+        {
+          "feature": "assessments_submitted_by_day30",
+          "label": "Assessments submitted by day 30",
+          "mean_abs_shap": 0.3929212619256989
+        },
+        {
+          "feature": "active_days_by_day30",
+          "label": "Active days by day 30",
+          "mean_abs_shap": 0.2399182527612361
+        },
+        {
+          "feature": "studied_credits",
+          "label": "Studied credits",
+          "mean_abs_shap": 0.20745688785493652
+        },
+        {
+          "feature": "highest_education",
+          "label": "Highest education",
+          "mean_abs_shap": 0.1318164493053675
+        },
+        {
+          "feature": "days_before_start_registered",
+          "label": "Days registered before start",
+          "mean_abs_shap": 0.0760594693687056
+        },
+        {
+          "feature": "num_of_prev_attempts",
+          "label": "Previous attempts",
+          "mean_abs_shap": 0.061289441353955816
+        },
+        {
+          "feature": "disability",
+          "label": "Disability",
+          "mean_abs_shap": 0.05102116205651756
+        },
+        {
+          "feature": "region",
+          "label": "Region",
+          "mean_abs_shap": 0.044679855205867175
+        },
+        {
+          "feature": "imd_band",
+          "label": "Deprivation band (IMD)",
+          "mean_abs_shap": 0.03262216224198208
+        },
+        {
+          "feature": "gender",
+          "label": "Gender",
+          "mean_abs_shap": 0.025423899311688616
+        },
+        {
+          "feature": "age_band",
+          "label": "Age band",
+          "mean_abs_shap": 0.017816496907097502
+        }
+      ]
+    }
+  },
+  "segmentation": {
+    "method": "K-Means on standardised log(clicks), active days and submissions by day 30",
+    "k": 4,
+    "silhouette_by_k": {
+      "2": 0.5218670991627073,
+      "3": 0.46230421860321147,
+      "4": 0.5324485438260688,
+      "5": 0.5461314676545533,
+      "6": 0.5105782926349001
+    },
+    "segments": [
+      {
+        "cluster": 1,
+        "name": "Inactive",
+        "size": 6229,
+        "share": 0.19111465652133894,
+        "means": {
+          "clicks_by_day30": 1.9110611655161343,
+          "active_days_by_day30": 0.3965323486916038,
+          "assessments_submitted_by_day30": 0.026167924225397335
+        },
+        "outcomes": {
+          "Distinction": 0.016696098892278053,
+          "Fail": 0.19794509552095038,
+          "Pass": 0.0794670091507465,
+          "Withdrawn": 0.7058917964360251
+        }
+      },
+      {
+        "cluster": 0,
+        "name": "Active, no early submission",
+        "size": 6182,
+        "share": 0.18967262909213634,
+        "means": {
+          "clicks_by_day30": 184.45406017470074,
+          "active_days_by_day30": 8.30847622128761,
+          "assessments_submitted_by_day30": 0.0
+        },
+        "outcomes": {
+          "Distinction": 0.0977030087350372,
+          "Fail": 0.24280168230346166,
+          "Pass": 0.3534454868974442,
+          "Withdrawn": 0.30604982206405695
+        }
+      },
+      {
+        "cluster": 2,
+        "name": "Steady",
+        "size": 11910,
+        "share": 0.365415886846869,
+        "means": {
+          "clicks_by_day30": 166.22040302267,
+          "active_days_by_day30": 8.445591939546599,
+          "assessments_submitted_by_day30": 1.0330814441645675
+        },
+        "outcomes": {
+          "Distinction": 0.07523089840470193,
+          "Fail": 0.2669185558354324,
+          "Pass": 0.436607892527288,
+          "Withdrawn": 0.22124265323257766
+        }
+      },
+      {
+        "cluster": 3,
+        "name": "Highly engaged",
+        "size": 8272,
+        "share": 0.25379682753965577,
+        "means": {
+          "clicks_by_day30": 640.7073259187621,
+          "active_days_by_day30": 21.429883945841393,
+          "assessments_submitted_by_day30": 1.0262330754352031
+        },
+        "outcomes": {
+          "Distinction": 0.17166344294003869,
+          "Fail": 0.13769342359767892,
+          "Pass": 0.5417069632495164,
+          "Withdrawn": 0.14893617021276595
+        }
+      }
+    ]
+  }
+}
