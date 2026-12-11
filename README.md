@@ -1,6 +1,12 @@
-# EduScope AI: full-stack version
+# EduScope AI: student engagement, course completion and employability readiness
 
-The original single-file frontend (`index.html`) is kept as is and now talks to a Flask + scikit-learn backend. Flask also serves the page, so one command runs everything.
+One website, two datasets:
+- **Learning analytics (OULAD):** course outcome, **completion** and **dropout-risk** prediction from first-30-day behaviour, model comparison, **SHAP** explanations with suggested interventions, **behavioural segmentation**, rule- or model-based early warning, and a learning-readiness score.
+- **Employability (PS2 dataset):** a transparent **Employability Readiness Index** (5 components, bands, recommendations), a data audit, and a **Readiness Assessment** that combines a student's skills profile with their learning behaviour.
+
+See **[ANALYSIS.md](ANALYSIS.md)** for what was already done, what was missing and what was added. It also covers an important finding: the PS2 "Suggested Job Role" label is not predictable (accuracy at chance level).
+
+The single-file frontend (`index.html`) talks to a Flask + scikit-learn backend. Flask also serves the page, so one command runs everything.
 
 ## Windows setup (PowerShell)
 ```
@@ -9,6 +15,8 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r backend\requirements.txt
 copy "C:\path\to\oulad_day30_features_audited.csv" backend\data\
+REM or build it from the raw OULAD tables unzipped into backend\data\raw\ :
+REM python backend\build_oulad_features.py
 python backend\train_model.py
 python backend\app.py
 ```
@@ -16,7 +24,19 @@ Open http://localhost:5000. Run tests: `python -m unittest discover -s tests -v`
 
 You can also open `index.html` directly; it then calls http://localhost:5000 (change under Settings).
 
+`backend/data/PS2_Dataset.csv` (employability) is included in the repo. The Employability pages work even before OULAD data is added: run `train_model.py` once to compute the audit and sensitivity check.
+
+## Building OULAD features from raw data
+Download the OULAD (CC-BY 4.0) from https://analyse.kmi.open.ac.uk/open_dataset and unzip the CSVs into `backend/data/raw/`, then run `python backend/build_oulad_features.py`. It uses only events before day 30 (pre-start activity counts), excludes banked assessments, writes 0 for no activity and leaves the score empty when unknown.
+
 ## What `train_model.py` does
+**Employability (PS2):** validates the data, scores every student with the ERI, runs a ±50% weight-sensitivity check, and audits whether job role is predictable. Output: `employability_metrics.json`.
+
+**Completion and dropout risk:** for each task, Logistic Regression, Random Forest and Hist Gradient Boosting are compared by 5-fold CV ROC-AUC on the training split. The best is reported on the untouched test split and a presentation holdout, with SHAP global importance. Output: `risk_completion.joblib`, `risk_dropout.joblib`.
+
+**Segmentation:** K-Means (k=4) on early engagement, giving the profiles Inactive / Low engagement / Steady / Highly engaged. Output: `segments.joblib`.
+
+**4-class outcome model (original):**
 Validates the CSV, trains Random Forests once (no search at startup), and writes `backend/models/*.joblib` and `metrics.json`, all measured on held-out data:
 - **primary**: day-30 features *without* `average_score_by_day30` (score availability by day 30 is unverified).
 - **with_score**: experimental variant including the score; missing scores stay NaN and are median-imputed inside the pipeline.
@@ -39,7 +59,15 @@ To use your own model, save `joblib.dump({"pipeline": pipe, "features": [...], "
 | POST /api/predict/batch | `{"records":[...],"use_score":false}` |
 | GET /api/model/metrics | measured metrics, per-class, confusion matrices |
 | GET /api/analytics/outcomes, /engagement | outcome and engagement summaries |
-| GET /api/early-warning | rule-based flags: `active_days_threshold` (default 5), `module`, `limit` |
+| GET /api/early-warning | rule flags (`active_days_threshold`), or `mode=model&risk_threshold=0.5` for dropout-model flags |
+| POST /api/predict/risk | one record → completion and dropout probability, SHAP factors, suggested actions, segment, learning readiness |
+| GET /api/segments | learner segments with behaviour means, outcome mix and silhouette scores |
+| GET /api/employability/summary | ERI distribution, bands, components, career-area breakdown, methodology, audit |
+| GET /api/employability/students | `page, page_size, band, career, sort, order` |
+| GET /api/employability/student/<id> | one PS2 student with component scores and recommendations |
+| POST /api/employability/assess | `{"skills": {...}, "learning": {...} or "oulad_key": "AAA|2013J|123", "w_learning": 0.4}` → combined readiness |
+| GET /api/employability/options, /methodology, /export.csv | form choices, documented rules, scored CSV |
+| POST /api/employability/upload | replace PS2 dataset (form field `file`) |
 
 Sample request:
 ```
@@ -56,4 +84,4 @@ Probabilities are model-estimated, not calibrated. The early warning rule is a d
 - Port busy: `$env:PORT=5001; python backend\app.py` and update the API URL in Settings.
 
 ## Limitations
-Random-split results do not prove generalization to new presentations (see holdout). Classes are imbalanced. Predictions support, not replace, advisor judgment. OULAD has no employment labels, so nothing here predicts employability.
+Random-split results do not prove generalization to new presentations (see holdout). Classes are imbalanced. Predictions support, not replace, advisor judgment. Neither OULAD nor PS2 contains employment outcomes, so the ERI is a documented, expert-weighted screening index. It is not a validated predictor of employment. OULAD and PS2 cover different people, so combined readiness needs both kinds of data for the same student. SHAP explains the model, not causes.

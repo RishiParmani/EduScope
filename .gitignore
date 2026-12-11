@@ -1,4 +1,7 @@
 .venv/
 __pycache__/
 backend/data/*.csv
+!backend/data/PS2_Dataset.csv
+backend/data/raw/
 backend/models/*.joblib
+backend/models/*.json

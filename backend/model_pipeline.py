@@ -1,10 +1,11 @@
 """Shared feature definitions, dataset/record validation and pipeline construction."""
 import numpy as np, pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 SEED = 42
 LABELS = ["Distinction", "Fail", "Pass", "Withdrawn"]
@@ -88,3 +89,44 @@ def build_pipeline(feats, n_estimators=300):
     rf = RandomForestClassifier(n_estimators=n_estimators, min_samples_leaf=2, class_weight="balanced_subsample",
                                 random_state=SEED, n_jobs=-1)
     return Pipeline([("pre", pre), ("rf", rf)])
+
+
+# ---------- Binary tasks from the architecture slide: completion prediction and dropout-risk classification ----------
+TASKS = {
+    "completion": {"label": "Course completion (Pass or Distinction)", "positive": ["Pass", "Distinction"]},
+    "dropout": {"label": "Dropout risk (Withdrawn)", "positive": ["Withdrawn"]},
+}
+CANDIDATES = ["logistic_regression", "random_forest", "hist_gradient_boosting"]
+SEGMENT_FEATS = ["clicks_by_day30", "active_days_by_day30", "assessments_submitted_by_day30"]
+
+
+def task_target(df, task):
+    return df["final_result"].isin(TASKS[task]["positive"]).astype(int)
+
+
+def build_binary(feats, kind, n_estimators=300):
+    """Candidate binary classifiers sharing one preprocessing recipe (dense one-hot so every model and SHAP can use it)."""
+    num = [f for f in feats if f in NUM or f == SCORE]
+    cat = [f for f in feats if f in CAT]
+    num_steps = [("imp", SimpleImputer(strategy="median"))] + ([("sc", StandardScaler())] if kind == "logistic_regression" else [])
+    pre = ColumnTransformer([
+        ("num", Pipeline(num_steps), num),
+        ("cat", Pipeline([("imp", SimpleImputer(strategy="most_frequent")),
+                          ("oh", OneHotEncoder(handle_unknown="ignore", sparse_output=False))]), cat)])
+    if kind == "logistic_regression":
+        m = LogisticRegression(max_iter=3000, class_weight="balanced")
+    elif kind == "random_forest":
+        m = RandomForestClassifier(n_estimators=n_estimators, min_samples_leaf=3, class_weight="balanced_subsample",
+                                   random_state=SEED, n_jobs=-1)
+    elif kind == "hist_gradient_boosting":
+        m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.06, class_weight="balanced", random_state=SEED)
+    else:
+        raise ValueError(kind)
+    return Pipeline([("pre", pre), ("clf", m)])
+
+
+def segment_matrix(df):
+    """Behavioural segmentation inputs: log clicks, active days, early submissions (missing -> 0 activity)."""
+    X = df[SEGMENT_FEATS].astype(float).fillna(0).copy()
+    X["clicks_by_day30"] = np.log1p(X["clicks_by_day30"].clip(lower=0))
+    return X.values
