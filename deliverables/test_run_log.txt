@@ -1,0 +1,30 @@
+EduScope AI automated test run
+Date: 11 Dec 2026 12:31 UTC
+Python: Python 3.13.18
+Commit: 4ad1ec6
+
+test_assess (test_employability.API.test_assess) ... ok
+test_binary_metrics (test_employability.API.test_binary_metrics) ... ok
+test_employability_endpoints (test_employability.API.test_employability_endpoints) ... ok
+test_predict_risk_with_shap (test_employability.API.test_predict_risk_with_shap) ... ok
+test_segments_and_model_warning (test_employability.API.test_segments_and_model_warning) ... ok
+test_build_from_raw_tables (test_employability.Builder.test_build_from_raw_tables) ... ok
+test_frame_matches_record (test_employability.ERI.test_frame_matches_record) ... ok
+test_job_role_audit_on_random_labels (test_employability.ERI.test_job_role_audit_on_random_labels) ... ok
+test_learning_readiness (test_employability.ERI.test_learning_readiness) ... ok
+test_score_bounds_and_hand_calculation (test_employability.ERI.test_score_bounds_and_hand_calculation) ... ok
+test_validation (test_employability.ERI.test_validation) ... ok
+test_names_follow_behaviour (test_employability.SegmentNames.test_names_follow_behaviour) ... ok
+test_batch (test_integration.T.test_batch) ... ok
+test_health_and_models (test_integration.T.test_health_and_models) ... ok
+test_metrics_are_real (test_integration.T.test_metrics_are_real) ... ok
+test_no_dataset (test_integration.T.test_no_dataset) ... ok
+test_predict_errors (test_integration.T.test_predict_errors) ... ok
+test_predict_valid (test_integration.T.test_predict_valid) ... ok
+test_predict_with_missing_score (test_integration.T.test_predict_with_missing_score) ... ok
+test_students_and_warning (test_integration.T.test_students_and_warning) ... ok
+test_summary_counts (test_integration.T.test_summary_counts) ... ok
+test_upload_validation (test_integration.T.test_upload_validation) ... ok
+----------------------------------------------------------------------
+Ran 22 tests in 56.208s
+OK
